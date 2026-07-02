@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Reminders</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <!-- LEFT CONTROLS -->
+      <div class="controls">
+        <button class="ctrl-btn" id="addBtn" aria-label="Add new call">
+          +
+        </button>
+        <button class="ctrl-btn" id="upBtn" aria-label="Scroll up">
+          <i class="ri-arrow-up-line"></i>
+        </button>
+        <button class="ctrl-btn" id="downBtn" aria-label="Scroll down">
+          <i class="ri-arrow-down-line"></i>
+        </button>
+      </div>
+
+      <!-- CARD STACK -->
+      <!-- Cards are rendered here dynamically by script.js — do not hardcode .call-card divs. -->
+      <div class="card-stack" id="cardStack">
+        <!-- Temporary card - delete after completing the JS code -->
+        <!-- <div class="call-card" data-priority="urgent">
+          <div class="call-card__top">
+            <img
+              class="call-card__avatar"
+              src="https://i.pinimg.com/736x/e7/79/3d/e7793dea435d6aa34ad6868a487e5664.jpg"
+              alt="Fatima Uma"
+            />
+          </div>
+          <h3 class="call-card__name">Fatima Uma</h3>
+
+          <div class="call-card__row">
+            <span class="call-card__label">Home town</span>
+            <span class="call-card__value">Singapore</span>
+          </div>
+          <div class="call-card__row">
+            <span class="call-card__label">Bookings</span>
+            <span class="call-card__value">3 times</span>
+          </div>
+
+          <div class="call-card__actions">
+            <button class="btn btn--call">
+              <span class="btn-icon">&#128222;</span> Call
+            </button>
+            <button class="btn btn--message">Message</button>
+          </div>
+        </div> -->
+      </div>
+
+      <!-- RIGHT PRIORITY DOTS -->
+      <div class="priority-dots">
+        <span class="dot dot--no-rush"></span>
+        <span class="dot dot--urgent"></span>
+        <span class="dot dot--important"></span>
+        <span class="dot dot--emergency"></span>
+      </div>
+    </div>
+
+    <!-- MODAL: NEW CALL FORM -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="newCallModal">
+        <h2 class="modal__title">New Call</h2>
+
+        <form id="newCallForm">
+          <label class="field-label" for="imageUrl">Image URL</label>
+          <input
+            class="field-input"
+            type="text"
+            id="imageUrl"
+            name="imageUrl"
+            placeholder="https://example.com/photo.jpg"
+          />
+
+          <label class="field-label" for="fullName">Full Name</label>
+          <input
+            class="field-input"
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Enter full name"
+          />
+
+          <label class="field-label" for="homeTown">Home Town</label>
+          <input
+            class="field-input"
+            type="text"
+            id="homeTown"
+            name="homeTown"
+            placeholder="Enter home town"
+          />
+
+          <label class="field-label" for="purpose">Purpose</label>
+          <input
+            class="field-input"
+            type="text"
+            id="purpose"
+            name="purpose"
+            placeholder="e.g., Quick appointment note"
+          />
+
+          <label class="field-label">Category</label>
+          <div class="category-group">
+            <label class="category-chip category-chip--emergency">
+              <input type="radio" name="category" value="emergency" />
+              <span>Emergency</span>
+            </label>
+            <label class="category-chip category-chip--important">
+              <input type="radio" name="category" value="important" />
+              <span>Important</span>
+            </label>
+            <label class="category-chip category-chip--urgent">
+              <input type="radio" name="category" value="urgent" />
+              <span>Urgent</span>
+            </label>
+            <label class="category-chip category-chip--no-rush">
+              <input type="radio" name="category" value="no-rush" />
+              <span>No Rush</span>
+            </label>
+          </div>
+
+          <button type="submit" class=" btn submit-btn">Create Note</button>
+          <button type="button" class="btn btn--close" id="closeModalBtn">
+            Close
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
+<!-- 
+  1. If we put 'required' on different checkboxes, it will make it mandatory to check them all, so if you want multiple choice options in your form, use 'radio' instead of checkboxes to make it mandatory to select one choice from different options. 
+
+  2. If you have given 'required' attribute in the html file, your alerts from css file will not work. 
+-->

@@ -31,4 +31,4 @@ Since this is a static web application, no complex build tools or dependencies a
 ### Installation & Execution
 1. Clone the repository to your local machine:
    ```bash
-   git clone [https://github.com/your-username/Reminder-Call-App.git](https://github.com/your-username/Reminder-Call-App.git)
+   git clone [https://github.com/divyanshh08/Reminder-Call-App.git](https://github.com/divyanshh08/Reminder-Call-App.git)
